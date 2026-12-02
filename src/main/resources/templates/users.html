@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des utilisateurs</title>
+</head>
+<body>
+<h1>Utilisateurs</h1>
+<form method="get" th:action="@{/users}">
+    <label for="email">Rechercher par e-mail</label>
+    <input type="search" id="email" name="email" th:value="${email}">
+    <button type="submit">Rechercher</button>
+    <a th:if="${!email.isEmpty()}" th:href="@{/users}">Effacer la recherche</a>
+</form>
+<p th:if="${#lists.isEmpty(users)}">Aucun utilisateur.</p>
+<table th:unless="${#lists.isEmpty(users)}">
+    <thead>
+    <tr><th>ID</th><th>Nom d'utilisateur</th><th>Adresse e-mail</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}">1</td>
+        <td th:text="${user.username}">Nom</td>
+        <td th:text="${user.email}">E-mail</td>
+    </tr>
+    </tbody>
+</table>
+<nav th:if="${userPage != null and (userPage.hasPrevious() or userPage.hasNext())}" aria-label="Pagination">
+    <a th:if="${userPage.hasPrevious()}" th:href="@{/users(page=${userPage.number - 1})}">Précédent</a>
+    <a th:if="${userPage.hasNext()}" th:href="@{/users(page=${userPage.number + 1})}">Suivant</a>
+</nav>
+<p><a th:href="@{/add-user}">Ajouter un utilisateur</a></p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter un utilisateur</title>
+</head>
+<body>
+<h1>Ajouter un utilisateur</h1>
+<form method="post" th:action="@{/add-user}" th:object="${userForm}" novalidate>
+    <p>
+        <label for="username">Nom d'utilisateur</label>
+        <input type="text" th:field="*{username}" maxlength="100" required>
+        <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}" role="alert"></span>
+    </p>
+    <p>
+        <label for="email">Adresse e-mail</label>
+        <input type="email" th:field="*{email}" maxlength="100" required>
+        <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" role="alert"></span>
+    </p>
+    <button type="submit">Enregistrer</button>
+</form>
+<p><a th:href="@{/users}">Retour à la liste</a></p>
+</body>
+</html>
